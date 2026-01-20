@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion - Arizal Anshori</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. SETUP DASAR & BACKGROUND --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Background Gradient Gelap & Futuristik */
+            background: radial-gradient(circle at top left, #1b2735, #090a0f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        /* Elemen dekorasi background (Lingkaran bercahaya) */
+        .background-blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #007bff, #00d4ff);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.4;
+            animation: moveBlob 10s infinite alternate;
+        }
+
+        @keyframes moveBlob {
+            from { transform: translate(-50px, -50px); }
+            to { transform: translate(50px, 50px); }
+        }
+
+        /* --- 2. CONTAINER GLASSMORPHISM --- */
+        .accordion-container {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* --- 3. ITEM ACCORDION --- */
+        .accordion-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Tombol Header */
+        .accordion-header {
+            background: transparent;
+            color: #e0e0e0;
+            cursor: pointer;
+            padding: 20px 25px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Bagian Kiri Header (Ikon + Teks) */
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-content i {
+            color: #00d4ff; /* Warna ikon biru terang */
+            font-size: 1.2rem;
+        }
+
+        /* Efek Hover & Active */
+        .accordion-header:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding-left: 30px; /* Efek geser sedikit saat hover */
+        }
+
+        .active {
+            background: rgba(0, 212, 255, 0.1); /* Highlight biru transparan saat aktif */
+            color: #00d4ff;
+            border-left: 4px solid #00d4ff;
+        }
+
+        /* Ikon Panah (Chevron) */
+        .icon-arrow {
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .active .icon-arrow {
+            transform: rotate(180deg); /* Putar panah saat aktif */
+            color: #00d4ff;
+        }
+
+        /* --- 4. PANEL KONTEN --- */
+        .panel {
+            background: rgba(0, 0, 0, 0.2); /* Gelapkan sedikit background konten */
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Wrapper untuk konten agar animasi opacity bisa berjalan halus */
+        .panel-content {
+            padding: 20px 25px;
+            color: #ccc;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            opacity: 0; /* Mulai transparan */
+            transform: translateY(-10px);
+            transition: all 0.4s ease;
+        }
+
+        /* Saat panel terbuka (kelas ditambahkan via JS) */
+        .panel.open .panel-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Styling List di dalam Panel */
+        .panel ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .panel li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #fff; /* Highlight teks penting */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-blob"></div>
+
+    <div class="accordion-container">
+        
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <div class="header-content">
+                    <i class="fas fa-user-graduate"></i> <span>Siapa Arizal Anshori?</span>
+                </div>
+                <i class="fas fa-chevron-down icon-arrow"></i> </button>
+            <div class="panel">
+                <div class="panel-content">
+                    <p>
+                        Saya adalah mahasiswa tingkat akhir Teknik Elektro di Universitas Singaperbangsa Karawang dengan IPK <strong>3.55</strong>. 
+                        Saya memiliki spesialisasi dalam <strong>Machine Learning, Data Analytics, dan Internet of Things (IoT)</strong>.
+                        Sebagai lulusan Bangkit Academy 2024, saya berpengalaman mengelola proyek teknologi dari tahap ide hingga deployment.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <div class="header-content">
+                    <i class="fas fa-code"></i> <span>Keahlian Utama (Core Skills)</span>
+                </div>
+                <i class="fas fa-chevron-down icon-arrow"></i>
+            </button>
+            <div class="panel">
+                <div class="panel-content">
+                    <p>Berikut adalah stack teknologi yang saya kuasai:</p>
+                    <ul>
+                        <li><strong>Programming:</strong> Python, C++, SQL, JavaScript.</li>
+                        <li><strong>AI & ML:</strong> TensorFlow, YOLOv8, Computer Vision, NLP.</li>
+                        <li><strong>IoT:</strong> Arduino IDE, ESP32, Sensor Integration.</li>
+                        <li><strong>Tools:</strong> Git/GitHub, Power BI, Figma.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <div class="header-content">
+                    <i class="fas fa-project-diagram"></i> <span>Pengalaman Project</span>
+                </div>
+                <i class="fas fa-chevron-down icon-arrow"></i>
+            </button>
+            <div class="panel">
+                <div class="panel-content">
+                    <ul>
+                        <li><strong>AquaSmart Fisheries (2024):</strong> Sistem manajemen akuakultur pintar berbasis ML untuk monitoring kualitas air & estimasi panen.</li>
+                        <li><strong>EchoGate IoT (2024):</strong> Prototipe gerbang otomatis dengan sensor ultrasonik dan RFID untuk keamanan perumahan.</li>
+                        <li><strong>Object Detection:</strong> Deteksi objek real-time menggunakan YOLOv8 dan OpenCV.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">
+                <div class="header-content">
+                    <i class="fas fa-certificate"></i> <span>Sertifikasi & Lisensi</span>
+                </div>
+                <i class="fas fa-chevron-down icon-arrow"></i>
+            </button>
+            <div class="panel">
+                <div class="panel-content">
+                    <ul>
+                        <li><strong>DeepLearning.AI:</strong> TensorFlow Developer, CNN, NLP.</li>
+                        <li><strong>Google:</strong> Python Interaction with OS, Crash Course on Python.</li>
+                        <li><strong>Dicoding:</strong> Machine Learning untuk Pemula.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JAVASCRIPT: Logika Accordion dengan Animasi Tambahan
+        
+        const acc = document.getElementsByClassName("accordion-header");
+
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                
+                // 1. Logika Menutup Panel Lain (Exclusive)
+                for (let j = 0; j < acc.length; j++) {
+                    if (acc[j] !== this && acc[j].classList.contains("active")) {
+                        acc[j].classList.remove("active");
+                        acc[j].nextElementSibling.classList.remove("open"); // Hapus class open untuk animasi
+                        acc[j].nextElementSibling.style.maxHeight = null;
+                    }
+                }
+
+                // 2. Toggle Panel Saat Ini
+                this.classList.toggle("active");
+                const panel = this.nextElementSibling;
+
+                if (panel.style.maxHeight) {
+                    // Jika menutup
+                    panel.style.maxHeight = null;
+                    panel.classList.remove("open");
+                } else {
+                    // Jika membuka
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                    // Tambahkan delay sedikit agar max-height jalan dulu, baru opacity
+                    setTimeout(() => {
+                        panel.classList.add("open");
+                    }, 50);
+                } 
+            });
+        }
+    </script>
+
+</body>
+</html>
