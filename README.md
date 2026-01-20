@@ -32,7 +32,7 @@ Since this project relies on pure frontend technologies, no installation or buil
 
 1.  **Clone the repository**
     ```bash
-    git clone [https://github.com/kyrazz2602/Accordion-Arizal.git](https://github.com/kyrazz2602/Accordion-Arizal.git)
+    git clone https://github.com/kyrazz2602/Accordion-Arizal.git
     ```
 2.  **Open the project**
     Simply double-click the `index.html` file to open it in your default web browser.
